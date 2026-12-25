@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Copiloto GNV</title>
+<style>
+body{font-family:Arial;background:#edf3ed;margin:0;color:#173526}
+header{background:#123b2a;color:white;padding:20px;text-align:center}
+main{padding:15px}
+.card{background:white;padding:18px;border-radius:14px;margin:12px 0}
+button{background:#16834d;color:white;border:0;padding:15px;border-radius:10px;width:100%;font-size:16px;margin:6px 0}
+.big{font-size:30px;font-weight:bold}
+</style>
+</head>
+<body>
+<header><h1>🚗 COPILOTO GNV</h1><p>Tu compañero de ruta</p></header>
+<main>
+<div class="card">
+<h3>📍 Mi ubicación</h3>
+<p id="loc">Sin detectar</p>
+<button onclick="gps()">Detectar GPS</button>
+</div>
+<div class="card">
+<h3>⛽ Autonomía</h3>
+<div class="big" id="km">130 km</div>
+<input type="range" min="0" max="130" value="130" oninput="document.getElementById('km').innerText=this.value+' km'">
+</div>
+<div class="card">
+<h3>Estaciones GNV</h3>
+<button onclick="buscar()">Buscar GNV cerca</button>
+<button onclick="ruta()">Buscar GNV en mi recorrido</button>
+<div id="resultado"></div>
+</div>
+</main>
+<script>
+let lat=null,lon=null;
+function gps(){
+navigator.geolocation.getCurrentPosition(p=>{
+lat=p.coords.latitude;lon=p.coords.longitude;
+document.getElementById('loc').innerText='Ubicación detectada';
+},()=>alert('Activá el GPS y permití el acceso.'));
+}
+function buscar(){
+if(lat===null){alert('Primero detectá tu ubicación');return;}
+window.open('https://www.google.com/maps/search/?api=1&query=postos+GNV&center='+lat+','+lon);
+}
+function ruta(){
+window.open('https://www.google.com/maps/search/?api=1&query=GNV+postos+no+caminho');
+}
+</script>
+</body>
+</html>
+
+HTML
